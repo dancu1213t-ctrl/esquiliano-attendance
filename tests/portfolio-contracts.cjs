@@ -17,7 +17,7 @@ const categories = [
   'HR',
   'Business Intelligence',
   'IT',
-].map((name, i) => ({ id: 'cat-' + i, name }));
+].map((name, i) => ({ id: 'cat-' + i, name, slug: i === 2 ? 'government' : 'other-' + i }));
 const templates = categories.map((c) => ({
   category_id: c.id,
   title: c.name + ' mock',
@@ -133,6 +133,47 @@ const tick = () => new Promise((resolve) => setImmediate(resolve));
   assert.equal(saved, 1);
   assert(w.document.querySelector('#pfSalePage').classList.contains('hidden'));
   assert(!w.location.search.includes('sale='));
+  await w.PortfolioContracts.open({
+    ...opts,
+    selected: 'cat-2',
+    governmentService: 'marriage_certificate',
+  });
+  form = w.document.querySelector('#pfSaleForm');
+  assert.equal(form.querySelector('[name=gov_document_type]').value, 'marriage_certificate');
+  assert.equal(form.querySelector('[name=business]').disabled, true);
+  assert(form.querySelector('[name=business]').parentElement.classList.contains('hidden'));
+  assert.equal(form.querySelector('.pf-contract-document'), null);
+  assert.equal(form.querySelector('[name=contract_date]').disabled, true);
+  const govValues = {
+    customer_name: 'Government Customer',
+    gov_0_full_name: 'Applicant One',
+    gov_0_address: 'Test Street',
+    gov_0_town: 'Test Town',
+    gov_0_marital_status: 'single',
+    gov_0_mother_name: 'Mother One',
+    gov_0_father_name: 'Father One',
+    gov_0_documents_status: 'available',
+  };
+  for (const person of ['applicant', 'mother', 'father']) {
+    govValues['gov_0_' + person + '_id_status'] = 'available';
+    govValues['gov_0_' + person + '_id_reference'] = 'TEST-' + person;
+  }
+  for (const [key, value] of Object.entries(govValues)) {
+    const input = form.elements.namedItem(key);
+    input.value = value;
+    input.dispatchEvent(new w.Event('change', { bubbles: true }));
+  }
+  form.querySelector('[name=use_signature]').checked = true;
+  assert(form.checkValidity());
+  await form.onsubmit({ preventDefault() {} });
+  const govSaved = calls.at(-1).args.data;
+  assert.equal(govSaved.amount, '150.00');
+  assert.equal(govSaved.business, '');
+  assert.equal(govSaved.use_signature, true);
+  assert.equal(govSaved.service_details.document_type, 'marriage_certificate');
+  assert.equal(govSaved.contract_fields, undefined);
+  assert.equal(govSaved.contract_date, undefined);
+  assert(w.document.querySelector('#pfSalePage').classList.contains('hidden'));
   await w.PortfolioContracts.open(opts);
   current = { id: 'staff-two', role: 'employee', name: 'Staff Two' };
   w.PortfolioContracts.sync();

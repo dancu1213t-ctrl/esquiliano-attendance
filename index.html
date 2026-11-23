@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en"
   ><head
-    ><meta charset="utf-8" /><meta
+    ><meta charset="utf-8" /><meta name="app-version" content="59fff797c9935b69" /><link
+      rel="stylesheet"
+      href="app-updates.css?v=59fff797c9935b69" /><meta
       name="viewport"
       content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" /><meta
       name="theme-color"
@@ -12,17 +14,26 @@
       href="assets/favicon.png?v=10"
       type="image/png" /><link rel="apple-touch-icon" href="assets/icon-192.png?v=10" /><link
       rel="stylesheet"
-      href="app.css?v=37" /><link rel="stylesheet" href="workspace.css?v=14" /><link
+      href="app.css?v=59fff797c9935b69" /><link
       rel="stylesheet"
-      href="loop.css?v=12" /><link rel="stylesheet" href="staff.css?v=25" /><link
+      href="workspace.css?v=59fff797c9935b69" /><link
       rel="stylesheet"
-      href="bobby.css?v=32" /><link rel="stylesheet" href="departments.css?v=1" /><title
-      >Esquiliano · Attendance</title
-    ><link rel="stylesheet" href="loop-calls.css?v=4" /><link
+      href="loop.css?v=59fff797c9935b69" /><link
       rel="stylesheet"
-      href="portfolio.css?v=7" /><link rel="stylesheet" href="brand-theme.css?v=2" /><link
+      href="staff.css?v=59fff797c9935b69" /><link
       rel="stylesheet"
-      href="portfolio-contracts.css?v=5" /><link rel="stylesheet" href="portfolio-gov-docs.css?v=2"
+      href="bobby.css?v=59fff797c9935b69" /><link
+      rel="stylesheet"
+      href="departments.css?v=59fff797c9935b69" /><title>Esquiliano · Attendance</title
+    ><link rel="stylesheet" href="loop-calls.css?v=59fff797c9935b69" /><link
+      rel="stylesheet"
+      href="portfolio.css?v=59fff797c9935b69" /><link
+      rel="stylesheet"
+      href="brand-theme.css?v=59fff797c9935b69" /><link
+      rel="stylesheet"
+      href="portfolio-contracts.css?v=59fff797c9935b69" /><link
+      rel="stylesheet"
+      href="portfolio-gov-docs.css?v=59fff797c9935b69"
   /></head>
   <body class="clock-screen"
     ><div class="clock-snow" aria-hidden="true"
@@ -597,12 +608,10 @@
               ><button data-action="enable-push"
                 ><span>Push notifications</span><span id="pushStatus">Enable →</span></button
               ><button data-action="install"><span>Install app</span><span>↗</span></button
-              ><button data-action="refresh"
-                ><span>Refresh profile</span><span>↻</span></button
-              ></article
-            ></div
-          ></section
-        >
+              ><button data-action="refresh"><span>Refresh profile</span><span>↻</span></button
+              ><button id="updateApp" type="button">Update the app</button
+              ><p id="appUpdateStatus" role="status"></p></article></div
+        ></section>
         <section id="portfolioView" class="view hidden">
           <div class="pf-intro"
             ><div
@@ -1281,38 +1290,39 @@
     ><script src="vendor/supabase.js"></script
     ><script src="vendor/jsqr.js"></script
     ><script src="vendor/qrcode.js"></script
-    ><script src="attendance-state.js?v=15"></script
-    ><script src="work-hours.js?v=22"></script
-    ><script src="staff-week.js?v=22"></script
+    ><script src="attendance-state.js?v=59fff797c9935b69"></script
+    ><script src="work-hours.js?v=59fff797c9935b69"></script
+    ><script src="staff-week.js?v=59fff797c9935b69"></script
     ><script src="vendor/exceljs.min.js"></script
-    ><script src="timesheet-export.js?v=27"></script
-    ><script src="session-transport.js?v=2"></script
-    ><script src="app.js?v=45"></script
+    ><script src="timesheet-export.js?v=59fff797c9935b69"></script
+    ><script src="session-transport.js?v=59fff797c9935b69"></script
+    ><script src="app.js?v=59fff797c9935b69"></script
+    ><script src="app-updates.js?v=59fff797c9935b69"></script
     ><script src="vendor/pdf-lib.min.js"></script
-    ><script src="portfolio-contract-document-pdf.js?v=5"></script
-    ><script src="portfolio-contract-pdf.js?v=4"></script
-    ><script src="portfolio-template-editor.js?v=2"></script
-    ><script src="portfolio-gov-docs.js?v=2"></script
-    ><script src="portfolio-signature-pad.js?v=1"></script
-    ><script src="portfolio-contracts.js?v=8"></script
-    ><script src="portfolio.js?v=7"></script
-    ><script src="schedule.js?v=3"></script
-    ><script src="subscriptions.js?v=3"></script
-    ><script src="staff.js?v=26"></script
-    ><script src="workspace.js?v=19"></script
-    ><script src="music.js?v=2"></script
-    ><script src="loop-viewport.js?v=1"></script
-    ><script src="loop-sounds.js?v=1"></script
+    ><script src="portfolio-contract-document-pdf.js?v=59fff797c9935b69"></script
+    ><script src="portfolio-contract-pdf.js?v=59fff797c9935b69"></script
+    ><script src="portfolio-template-editor.js?v=59fff797c9935b69"></script
+    ><script src="portfolio-gov-docs.js?v=59fff797c9935b69"></script
+    ><script src="portfolio-signature-pad.js?v=59fff797c9935b69"></script
+    ><script src="portfolio-contracts.js?v=59fff797c9935b69"></script
+    ><script src="portfolio.js?v=59fff797c9935b69"></script
+    ><script src="schedule.js?v=59fff797c9935b69"></script
+    ><script src="subscriptions.js?v=59fff797c9935b69"></script
+    ><script src="staff.js?v=59fff797c9935b69"></script
+    ><script src="workspace.js?v=59fff797c9935b69"></script
+    ><script src="music.js?v=59fff797c9935b69"></script
+    ><script src="loop-viewport.js?v=59fff797c9935b69"></script
+    ><script src="loop-sounds.js?v=59fff797c9935b69"></script
     ><script
       src="https://cdn.jsdelivr.net/npm/livekit-client@2.24.1/dist/livekit-client.umd.min.js"
       integrity="sha384-bEBX66JcfDtveS4XnY3CM0ELufJ30A+CMwvispkDJIVEfQ0PNbMKMFX6aRlS93we"
       crossorigin="anonymous"
     ></script
-    ><script src="loop-call-output.js?v=1"></script
-    ><script src="loop-calls.js?v=4"></script
-    ><script src="loop.js?v=21"></script
-    ><script src="departments.js?v=2"></script
-    ><script src="bobby-facts.js?v=33"></script
-    ><script src="bobby-commands.js?v=31"></script
-    ><script src="bobby.js?v=32"></script></body
+    ><script src="loop-call-output.js?v=59fff797c9935b69"></script
+    ><script src="loop-calls.js?v=59fff797c9935b69"></script
+    ><script src="loop.js?v=59fff797c9935b69"></script
+    ><script src="departments.js?v=59fff797c9935b69"></script
+    ><script src="bobby-facts.js?v=59fff797c9935b69"></script
+    ><script src="bobby-commands.js?v=59fff797c9935b69"></script
+    ><script src="bobby.js?v=59fff797c9935b69"></script></body
 ></html>

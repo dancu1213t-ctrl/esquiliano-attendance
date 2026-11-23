@@ -1089,3 +1089,18 @@
   outline: 2px solid var(--green);
   outline-offset: 3px;
 }
+.pf-price-action {
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+.pf-price-action:hover,
+.pf-price-action:focus-visible {
+  border-color: var(--green, #245c48);
+  background: #f6f9f7;
+}
+.pf-price-action:focus-visible {
+  outline: 2px solid var(--green, #245c48);
+  outline-offset: 3px;
+}

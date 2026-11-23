@@ -42,7 +42,7 @@ begin
  exception when raise_exception then if SQLERRM like 'FAIL%' then raise; end if; end;
  select id into category from pf_categories where slug='government';
  perform pf_signature_save('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=');
- payload:=jsonb_build_object('id',request,'category_id',category,'customer_name','Test customer','amount','510','currency','BZD','sale_date','2026-11-21','contract_date','2026-11-21','payment_method','IFT','template_version',(select version from pf_contract_templates where category_id=category),'use_signature',true,'contract_format','document-v1','contract_fields',jsonb_build_object('amount','1'),'service_details',details);
+ payload:=jsonb_build_object('id',request,'category_id',category,'customer_name','Test customer','amount','510','currency','BZD','sale_date','2026-11-21','payment_method','IFT','use_signature',true,'business','Must not be saved','service_details',details);
  begin
   perform pf_sale_save(payload||'{"amount":"1"}');
   raise exception 'FAIL undercharge accepted';
@@ -51,10 +51,14 @@ begin
   perform pf_sale_save(payload||'{"currency":"USD"}');
   raise exception 'FAIL wrong currency accepted';
  exception when raise_exception then if SQLERRM like 'FAIL%' then raise; end if; end;
+ begin
+  perform pf_sale_save(payload||'{"use_signature":false}');
+  raise exception 'FAIL unsigned government sale accepted';
+ exception when raise_exception then if SQLERRM like 'FAIL%' then raise; end if; end;
  saved:=pf_sale_save(payload);
  if pf_sale_save(payload)<>saved or (select count(*) from pf_sales where id=saved)<>1 then raise exception 'FAIL duplicate retry'; end if;
  if (select service_details->'pricing'->>'total' from pf_sales where id=saved)<>'510' then raise exception 'FAIL details not saved'; end if;
- if (select contract_snapshot->'fields'->>'amount' from pf_sales where id=saved)<>'510' then raise exception 'FAIL contract amount inconsistent'; end if;
+ if (select contract_snapshot is not null or contract_date is not null or business<>'' or signature_snapshot->>'signer_name' is distinct from 'Government test administrator' from pf_sales where id=saved) then raise exception 'FAIL signed ledger shape'; end if;
  perform set_config('request.jwt.claim.sub','eebb0000-0000-4000-8000-000000000002',true);
  if exists(select 1 from pf_sales where id=saved) then raise exception 'FAIL another user can read applicant data'; end if;
  begin

@@ -220,6 +220,39 @@ function descendants(e) {
   assert(
     descendants(elements.get('pfBrowse')).some((x) => x.textContent === 'Your portfolio access'),
   );
+  profile = { id: 'other-admin', role: 'admin' };
+  let opened;
+  ctx.PortfolioGovDocs = { services: [['birth_certificate', 'Birth Certificate', 130]] };
+  ctx.PortfolioContracts = {
+    open: (options) => {
+      opened = options;
+    },
+  };
+  data = {
+    pf_categories: [
+      {
+        id: 'government',
+        slug: 'government',
+        name: 'Government Documents',
+        availability: 'available',
+        show_portfolio: false,
+      },
+    ],
+    pf_services: [{ category_id: 'government', name: 'Birth Certificate', pricing: 'BZD 130' }],
+    pf_folders: [],
+    pf_access: [],
+    att_profiles: [],
+  };
+  ctx.Portfolio.sync();
+  await ctx.Portfolio.show();
+  const serviceRow = descendants(elements.get('pfBrowse')).find((x) =>
+    x.className.includes('pf-price-action'),
+  );
+  assert(serviceRow);
+  assert.equal(serviceRow.attributes.role, 'button');
+  serviceRow.onclick();
+  assert.equal(opened.governmentService, 'birth_certificate');
+  assert.equal(opened.selected, 'government');
   const html = fs.readFileSync(__dirname + '/../index.html', 'utf8'),
     app = fs.readFileSync(__dirname + '/../app.js', 'utf8');
   assert.equal((html.match(/id="portfolioView"/g) || []).length, 1);

@@ -6,7 +6,9 @@
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "node scripts/test.cjs"
+    "test": "node scripts/test.cjs",
+    "release": "node scripts/release.cjs",
+    "release:check": "node scripts/release.cjs --check"
   },
   "devDependencies": {
     "prettier": "3.6.2"

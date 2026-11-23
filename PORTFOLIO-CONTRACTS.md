@@ -6,11 +6,13 @@ The customer and payment section offers Birth Certificate (BZD 130), Death Certi
 
 One sale can contain one to three requests of the selected service, with separate applicant details. Applicant, mother, and father ID availability are recorded with an ID number/reference when available. Each unavailable ID requires a reason and one declaration at BZD 20. The form shows the fee breakdown and calculated BZD total. The server independently validates details and recomputes prices and declaration counts, retaining the existing sale access rules and duplicate-request protection. ID image uploads are not part of this version.
 
-Saved details appear in Sale details and in an appendix to the downloaded contract PDF. Existing contracts and non-government sale flows remain available. The Government Documents price list is also published under the category; calculation rates are defined in the client catalog and the database validator and must be changed together.
+Clicking a supported Government service price opens Record a sale with that service selected. Government sales omit the business/organization field and contract section, do not require contract templates or dates, and keep explicit consent to use the staff member's profile signature. The backend stores that signature and signer details in an independent immutable `signature_snapshot`. Applicant details and the signature remain visible in Sale details. Previously saved contracts and their PDFs remain available; non-government contract flows are unchanged. Calculation rates are defined in the client catalog and the database validator and must be changed together.
 
 Profile signature drawing records dots immediately on pointer contact, retains coalesced movement samples and the final pointer-up segment, and ignores secondary pointers. The signature dialog locks background scrolling and restores the original page position when closed.
 
 Migration: `supabase/migrations/20261121152833_government_services_and_declarations.sql`. Regression checks: `tests/portfolio-gov-docs.cjs`, `tests/portfolio-signature-pad.cjs`, `tests/contract-document.cjs`, and rollback-only `supabase/tests/government-services.sql`.
+
+Signed ledger migration: `supabase/migrations/20261123164155_government_ledger_signature.sql`.
 
 ## Contract workflow
 

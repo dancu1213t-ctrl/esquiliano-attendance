@@ -273,7 +273,12 @@ window.PortfolioContracts = (() => {
     history.pushState({ portfolioSale: true }, '', u);
     salePage.replaceChildren(el('p', 'Loading sale form…'));
     try {
-      const templates = check(await options.client.from('pf_contract_templates').select('*'));
+      const government = window.PortfolioGovDocs.isGovernment(
+        options.categories.find((c) => c.id === options.selected),
+      );
+      const templates = government
+        ? []
+        : check(await options.client.from('pf_contract_templates').select('*'));
       await (signatureLoad || fetchSignature());
       if (!session || session.id !== id || !same(id)) return;
       session.templates = templates;
@@ -323,6 +328,7 @@ window.PortfolioContracts = (() => {
     customer.append(grid);
     const gov = window.PortfolioGovDocs.create(customer);
     gov.setCategory(s.categories.find((c) => c.id === s.selected));
+    if (s.governmentService) gov.selectService(s.governmentService);
     const payment = field('Payment method', 'payment_method', 'select');
     const po = el('option', 'IFT');
     po.value = 'IFT';
@@ -412,9 +418,34 @@ window.PortfolioContracts = (() => {
     }
     function updateContract() {
       gov.setCategory(s.categories.find((c) => c.id === select.value));
+      const government = !!gov.pricing();
+      agreement.classList.toggle('hidden', government);
+      const business = grid.querySelector('[name=business]');
+      business.disabled = government;
+      business.parentElement.classList.toggle('hidden', government);
+      head.querySelector('p').textContent = government
+        ? 'Customer details, Government Documents requests and payment.'
+        : 'Customer details, agreed work and a saved contract in one place.';
+      const contractDate = form.querySelector('[name=contract_date]');
+      if (contractDate) {
+        contractDate.disabled = government;
+        contractDate.parentElement.classList.toggle('hidden', government);
+      }
+      const signatureConsent = form
+        .querySelector('[name=use_signature]')
+        ?.parentElement.querySelector('span');
+      if (signatureConsent)
+        signatureConsent.textContent = government
+          ? 'Use my saved profile signature on this sale.'
+          : 'Use my saved profile signature on this contract.';
       for (const input of contract.querySelectorAll('[data-contract-key]'))
         draft[input.dataset.contractKey] = input.value;
       contract.replaceChildren();
+      if (government) {
+        s.template = null;
+        refreshReadouts();
+        return;
+      }
       const tmpl = s.templates.find((t) => t.category_id === select.value);
       s.template = tmpl;
       if (!tmpl) {
@@ -508,10 +539,7 @@ window.PortfolioContracts = (() => {
       img.src = signature.image;
       img.alt = 'Your saved profile signature';
       previewBox.append(img);
-    } else
-      previewBox.append(
-        el('p', 'No profile signature saved. Add it below before saving this contract.'),
-      );
+    } else previewBox.append(el('p', 'No profile signature saved. Add it below before saving.'));
     sign.append(
       previewBox,
       btn(signature ? 'Change profile signature' : 'Add profile signature', 'secondary', () =>
@@ -523,7 +551,15 @@ window.PortfolioContracts = (() => {
     checkBox.type = 'checkbox';
     checkBox.name = 'use_signature';
     checkBox.required = true;
-    consent.append(checkBox, el('span', 'Use my saved profile signature on this contract.'));
+    consent.append(
+      checkBox,
+      el(
+        'span',
+        gov.pricing()
+          ? 'Use my saved profile signature on this sale.'
+          : 'Use my saved profile signature on this contract.',
+      ),
+    );
     sign.append(consent);
     form.append(sign);
     s.signaturePreview = previewBox;
@@ -548,6 +584,9 @@ window.PortfolioContracts = (() => {
     }
     totals.append(amounts);
     form.append(totals);
+    const contractDate = amounts.querySelector('[name=contract_date]');
+    contractDate.disabled = !!gov.pricing();
+    contractDate.parentElement.classList.toggle('hidden', !!gov.pricing());
     refreshReadouts();
     const error = el('p', undefined, 'error');
     error.setAttribute('role', 'alert');
@@ -573,7 +612,7 @@ window.PortfolioContracts = (() => {
         error.textContent = 'Save your profile signature first.';
         return;
       }
-      if (!s.template) {
+      if (!gov.pricing() && !s.template) {
         error.textContent = 'A contract template is required.';
         return;
       }
@@ -582,7 +621,7 @@ window.PortfolioContracts = (() => {
           id: s.request,
           category_id: values.category_id,
           customer_name: values.customer_name,
-          business: values.business,
+          business: values.business || '',
           email: values.email,
           phone: values.phone,
           payment_method: values.payment_method,
@@ -590,7 +629,7 @@ window.PortfolioContracts = (() => {
           currency: values.currency,
           sale_date: values.sale_date,
           contract_date: values.contract_date,
-          template_version: s.template.version,
+          template_version: s.template?.version,
           use_signature: checkBox.checked,
           contract_format: 'document-v1',
           contract_fields: Object.fromEntries(
@@ -601,7 +640,13 @@ window.PortfolioContracts = (() => {
           ),
         };
       const serviceDetails = gov.read();
-      if (serviceDetails) data.service_details = serviceDetails;
+      if (serviceDetails) {
+        data.service_details = serviceDetails;
+        delete data.contract_fields;
+        delete data.contract_format;
+        delete data.contract_date;
+        delete data.template_version;
+      }
       s.saving = true;
       const controls = Array.from(form.elements);
       const disabledBefore = controls.map((c) => c.disabled);
@@ -611,7 +656,11 @@ window.PortfolioContracts = (() => {
         if (same(s.id) && session === s) {
           s.dirty = false;
           closeSale(true);
-          toast('Sale and contract saved. Find the PDF in Sales records.');
+          toast(
+            serviceDetails
+              ? 'Government Documents sale saved.'
+              : 'Sale and contract saved. Find the PDF in Sales records.',
+          );
           await s.onSaved?.();
         }
       } catch (e) {

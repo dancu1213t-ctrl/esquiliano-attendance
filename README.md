@@ -60,6 +60,10 @@ Client tests do not replace browser checks or the transactional database tests i
 
 GitHub Pages publishes the root of `main`. The custom hostname is stored in `CNAME`. Changes to backend functions or the database require a separate deployment. Keep asset query versions and the service-worker cache version aligned when changing runtime behavior.
 
+After changing app source, run `npm run format`, `npm run release`, and `npm run release:check` before committing. The release command derives a version from the app files, updates the page and service-worker asset versions, and writes `app-release.json`. Commit those generated files together with the source changes. This enables installed apps to detect each release and offer an update without clearing account storage.
+
+Every Profile has an **Update the app** button. While the app is open, release checks also run on focus, reconnect, and periodically. A new release shows a notice with Update and Later actions. Updating waits for the worker to activate, then reloads the current app view. It does not clear authentication, registered devices, or notifications. Users should save unfinished work and finish calls before updating.
+
 Only publishable client configuration belongs in `config.js`. Service-role keys, private push keys, and LiveKit secrets belong in backend secrets, never in GitHub or browser code.
 
 ## Documentation

@@ -331,6 +331,24 @@ window.Portfolio = (() => {
       info.append(node('h4', s.name));
       if (s.description) info.append(node('p', s.description));
       row.append(info, node('strong', s.pricing || 'Ask for a quote'));
+      if (cat.slug === 'government' && canSell() && !preview) {
+        const match = window.PortfolioGovDocs.services.find(
+          (service) => service[1].toLowerCase() === s.name.trim().toLowerCase(),
+        );
+        if (match) {
+          row.setAttribute('role', 'button');
+          row.setAttribute('tabindex', '0');
+          row.setAttribute('aria-label', 'Record a sale · ' + s.name);
+          row.classList.add('pf-price-action');
+          row.onclick = () => openSale(match[0]);
+          row.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              openSale(match[0]);
+            }
+          });
+        }
+      }
       list.append(row);
     }
     section.append(
@@ -683,12 +701,13 @@ window.Portfolio = (() => {
       save.disabled = false;
     }
   };
-  function openSale() {
+  function openSale(governmentService) {
     if (!canSell() || saving || preview) return;
     const before = { page, selected };
     window.PortfolioContracts.open({
       categories,
       selected,
+      governmentService,
       client: clientForProfile(),
       allowed: (id) =>
         admin() || access.some((a) => a.category_id === id && a.user_id === owner && a.can_sell),
@@ -871,7 +890,7 @@ window.Portfolio = (() => {
   }
   function showSale(sale) {
     detailDialog.querySelector('dl')?.remove();
-    detailDialog.querySelector('.pf-gov-sale-details')?.remove();
+    detailDialog.querySelectorAll('.pf-gov-sale-details').forEach((node) => node.remove());
     detailDialog.querySelectorAll('.pf-contract-download').forEach((n) => n.remove());
     const list = node('dl', undefined, 'pf-detail');
     for (const [label, value] of [
@@ -887,12 +906,19 @@ window.Portfolio = (() => {
       ['Contract date', sale.contract_date ? date(sale.contract_date) : '—'],
       [
         'Recorded by',
-        sale.contract_snapshot?.signer_name ||
+        sale.signature_snapshot?.signer_name ||
+          sale.contract_snapshot?.signer_name ||
           staff.find((p) => p.id === sale.user_id)?.name ||
           currentProfile()?.name,
       ],
       ['Reference', sale.id],
     ]) {
+      if (
+        sale.service_details &&
+        !sale.contract_snapshot &&
+        ['Business', 'Requirements', 'Contract date'].includes(label)
+      )
+        continue;
       const entry = node('dd', value || '—'),
         links = label === 'Phone' ? contactLinks(sale) : null;
       if (links) {
@@ -914,6 +940,19 @@ window.Portfolio = (() => {
     detailDialog.append(list);
     const govDetails = window.PortfolioGovDocs?.details(sale.service_details);
     if (govDetails) detailDialog.append(govDetails);
+    if (sale.signature_snapshot) {
+      const signed = node('section', undefined, 'pf-gov-sale-details');
+      const image = node('img');
+      image.src = sale.signature_snapshot.signature;
+      image.alt = 'Saved staff signature';
+      image.style.maxWidth = '220px';
+      signed.append(
+        node('h3', 'Staff signature'),
+        image,
+        node('p', sale.signature_snapshot.signer_name),
+      );
+      detailDialog.append(signed);
+    }
     if (sale.contract_snapshot) {
       const download = button('Download contract PDF', 'primary pf-contract-download', () =>
         window.PortfolioContracts.download(sale, download),

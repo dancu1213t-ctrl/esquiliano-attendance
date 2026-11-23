@@ -357,7 +357,12 @@ window.PortfolioGovDocs = (() => {
         },
       };
     }
-    return { setCategory, read, pricing: () => (active ? pricing() : null) };
+    function selectService(key) {
+      if (!services.some((service) => service[0] === key)) return;
+      controls.get('gov_document_type').value = key;
+      refresh();
+    }
+    return { setCategory, selectService, read, pricing: () => (active ? pricing() : null) };
   }
   function details(data) {
     const service = services.find((s) => s[0] === data?.document_type);
