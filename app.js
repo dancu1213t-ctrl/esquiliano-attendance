@@ -200,6 +200,17 @@ function show(view) {
     subscriptions: 'Subscriptions',
     portfolio: 'Company Portfolio',
   }[view];
+  const title = $('pageTitle');
+  for (const animation of title.getAnimations()) animation.cancel();
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    title.animate(
+      [
+        { opacity: 0, transform: 'translateX(-18px)' },
+        { opacity: 1, transform: 'translateX(0)' },
+      ],
+      { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+    );
+  }
   nav();
   if (view === 'portfolio') window.Portfolio?.show();
   if (view === 'subscriptions') window.Subscriptions?.show();
