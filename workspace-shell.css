@@ -274,3 +274,96 @@ button[data-view='loop'] {
     }
   }
 }
+
+/* Fine orbital accents stay behind the brand and photo controls. */
+.electron-orbits {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+}
+.electron-orbits ellipse {
+  fill: none;
+  stroke: #9ba886;
+  stroke-opacity: 0.48;
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+.electron-dot {
+  fill: #829265;
+  offset-path: path('M 8 70 a 112 36 0 1 0 224 0 a 112 36 0 1 0 -224 0');
+  offset-rotate: 0deg;
+  animation: electron-travel 14s linear infinite;
+}
+.electron-dot-2 {
+  animation-duration: 18s;
+  animation-delay: -6s;
+}
+.electron-dot-3 {
+  animation-duration: 22s;
+  animation-delay: -14s;
+}
+@keyframes electron-travel {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+.profile-head .photo-edit > .electron-orbits {
+  width: calc(100% + 96px);
+  height: calc(100% + 64px);
+  left: -48px;
+  top: -32px;
+  z-index: 0;
+}
+.profile-head .photo-edit > .avatar {
+  position: relative;
+  z-index: 1;
+}
+.profile-head .photo-edit-badge {
+  z-index: 2;
+}
+.profile-card .profile-head {
+  padding-top: 40px;
+}
+@media (min-width: 761px) {
+  .app > aside .brand {
+    position: relative;
+    min-height: 132px;
+    padding-top: 14px;
+  }
+  .app > aside .brand > .electron-orbits {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 110px;
+  }
+  .app > aside .brand > span {
+    position: relative;
+    z-index: 1;
+    padding: 4px 9px;
+    border-radius: 14px;
+    background: #f8f8f3e8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .electron-dot {
+    animation: none;
+    offset-distance: 18%;
+  }
+  .electron-dot-2 {
+    offset-distance: 52%;
+  }
+  .electron-dot-3 {
+    offset-distance: 85%;
+  }
+}
+body.is-backgrounded .electron-dot,
+#profileView.hidden .electron-dot {
+  animation-play-state: paused;
+}
+@media print {
+  .electron-orbits {
+    display: none;
+  }
+}
