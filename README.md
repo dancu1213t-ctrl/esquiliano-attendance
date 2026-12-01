@@ -33,6 +33,12 @@ The app uses HTML, CSS, and JavaScript without a frontend build step. GitHub Pag
 
 Feature files stay beside the app entry point because the deployed pages load them directly. File paths, script order, and service-worker asset versions are part of the deployment.
 
+## Interface
+
+`workspace-shell.css` styles the ivory and olive navigation independently of page content, presence indicators, and seasonal Clock artwork. Desktop navigation groups existing routes under General and Workforce, with account controls below; mobile keeps the original route order. `workspace-navigation.js` reuses existing buttons when updating selection, preserving keyboard focus.
+
+Screen transitions use short opacity/transform animations and respect reduced-motion preferences. Clock labels are updated only when their text changes. Hidden pages skip Clock rendering, and background tabs pause decorative snowfall and catch up immediately when visible. Attendance, notification, presence, and call transport schedules remain unchanged. Regression checks are in `tests/workspace-navigation.cjs` and `tests/interface-rendering.cjs`.
+
 ## Local development
 
 1. Clone the repository and open it in VS Code.

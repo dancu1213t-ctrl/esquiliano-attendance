@@ -119,30 +119,17 @@ function initAvatar(id, p) {
       .toUpperCase();
 }
 function nav() {
-  for (const id of ['desktopNav', 'bottomNav']) {
-    $(id).replaceChildren();
-    for (const [key, label] of [
-      ['clock', 'Clock'],
-      ['work', 'Work'],
-      ['history', 'History'],
-      ['loop', 'Loop'],
-      ['portfolio', 'Portfolio'],
-      ['profile', 'Profile'],
-      ...(admin ? [['admin', 'Admin']] : []),
-    ]) {
-      const b = document.createElement('button');
-      b.dataset.view = key;
-      b.innerHTML =
-        '<svg viewBox="0 0 24 24" aria-hidden="true">' +
-        icons[key] +
-        '</svg><span>' +
-        label +
-        '</span>';
-      b.classList.toggle('active', activeView === key);
-      if (activeView === key) b.setAttribute('aria-current', 'page');
-      $(id).append(b);
-    }
-  }
+  const items = [
+    ['clock', 'Clock'],
+    ['work', 'Work'],
+    ['history', 'History'],
+    ['loop', 'Loop'],
+    ['portfolio', 'Portfolio'],
+    ['profile', 'Profile'],
+    ...(admin ? [['admin', 'Admin']] : []),
+  ];
+  WorkspaceNavigation.render($('desktopNav'), items, activeView, icons, true);
+  WorkspaceNavigation.render($('bottomNav'), items, activeView, icons);
 }
 function show(view) {
   if (['work', 'loop', 'portfolio'].includes(view) && !currentProfile()) {
@@ -223,6 +210,7 @@ function show(view) {
   if (view === 'inbox') loadNotes().catch((e) => toast(e.message));
   window.Bobby?.sync();
   window.LoopViewport?.sync();
+  tick(true);
 }
 function renderIdentity() {
   window.PortfolioContracts?.sync();
@@ -324,29 +312,32 @@ function renderClock() {
     state = AttendanceState.snapshot(events, p?.id, dayKey()),
     latest = state.latest;
   const sameDay = latest?.work_date === dayKey();
-  $('attendanceStatus').textContent = !p
-    ? ''
-    : !attendanceLoaded
-      ? 'Checking attendance…'
-      : latest
-        ? (state.inside ? 'Clocked in' : 'Clocked out') +
-          ' · ' +
-          (sameDay
-            ? fmtTime(latest.happened_at)
-            : new Date(latest.happened_at).toLocaleString('en-US', {
-                timeZone: settings.timezone,
-                month: 'short',
-                day: 'numeric',
-                hour: 'numeric',
-                minute: '2-digit',
-                hour12: true,
-              }))
-        : 'Not clocked in';
+  setInterfaceText(
+    'attendanceStatus',
+    !p
+      ? ''
+      : !attendanceLoaded
+        ? 'Checking attendance…'
+        : latest
+          ? (state.inside ? 'Clocked in' : 'Clocked out') +
+            ' · ' +
+            (sameDay
+              ? fmtTime(latest.happened_at)
+              : new Date(latest.happened_at).toLocaleString('en-US', {
+                  timeZone: settings.timezone,
+                  month: 'short',
+                  day: 'numeric',
+                  hour: 'numeric',
+                  minute: '2-digit',
+                  hour12: true,
+                }))
+          : 'Not clocked in',
+  );
   $('attendanceStatus').classList.toggle('hidden', !p);
   $('attendanceStatus').classList.toggle('out', !state.inside);
   $('clockToday').classList.toggle('hidden', !p || !attendanceLoaded);
-  $('todayClockIn').textContent = state.clockIn ? fmtTime(state.clockIn.happened_at) : '—';
-  $('todayClockOut').textContent = state.clockOut ? fmtTime(state.clockOut.happened_at) : '—';
+  setInterfaceText('todayClockIn', state.clockIn ? fmtTime(state.clockIn.happened_at) : '—');
+  setInterfaceText('todayClockOut', state.clockOut ? fmtTime(state.clockOut.happened_at) : '—');
   $('slideIn').disabled = busy || (!!p && (!attendanceLoaded || state.inside));
   $('slideOut').disabled = busy || (!!p && (!attendanceLoaded || !state.inside));
   const [h, m] = settings.opens.split(':').map(Number),
@@ -366,17 +357,20 @@ function renderHome() {
   const p = currentProfile(),
     hour = Math.floor(localMinutes() / 60);
   $('homeGreeting').classList.toggle('hidden', !p);
-  $('homeGreeting').textContent = p
-    ? (hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening') +
-      ', ' +
-      p.name.trim().split(/\s+/)[0]
-    : '';
-  $('homeOffice').textContent = remoteAttendance() ? 'Work from home' : settings.name;
-  $('homeShift').textContent = officeHours();
+  setInterfaceText(
+    'homeGreeting',
+    p
+      ? (hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening') +
+          ', ' +
+          p.name.trim().split(/\s+/)[0]
+      : '',
+  );
+  setInterfaceText('homeOffice', remoteAttendance() ? 'Work from home' : settings.name);
+  setInterfaceText('homeShift', officeHours());
   const note = notes[0];
   $('homeAnnouncement').classList.toggle('hidden', !note);
-  $('homeAnnouncementTitle').textContent = note?.title || '';
-  $('homeAnnouncementBody').textContent = note?.body || '';
+  setInterfaceText('homeAnnouncementTitle', note?.title || '');
+  setInterfaceText('homeAnnouncementBody', note?.body || '');
 }
 function dailyAsHistory(rows) {
   return rows.map((r) => ({
@@ -478,6 +472,12 @@ function recordList(id, list, adminView = false) {
     root.append(row);
   }
 }
+function setInterfaceText(id, value) {
+  const element = $(id),
+    text = String(value ?? '');
+  if (element.textContent !== text) element.textContent = text;
+}
+let interfaceMinute = '';
 const officeCalendar = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
   month: 'numeric',
@@ -498,17 +498,47 @@ function updateChristmasCountdown(now) {
     Math.ceil((Date.parse(year + '-12-25T00:00:00-06:00') - now.getTime()) / 1000),
   );
   $('christmasTimer').classList.toggle('hidden', remaining === 0);
-  $('christmasCaption').textContent = remaining ? 'Till Christmas' : 'Merry Christmas';
+  setInterfaceText('christmasCaption', remaining ? 'Till Christmas' : 'Merry Christmas');
   for (const [unit, value] of Object.entries({
     Days: Math.floor(remaining / 86400),
     Hours: Math.floor(remaining / 3600) % 24,
     Mins: Math.floor(remaining / 60) % 60,
     Secs: remaining % 60,
   }))
-    $('christmas' + unit).textContent = String(value).padStart(2, '0');
+    setInterfaceText('christmas' + unit, String(value).padStart(2, '0'));
 }
-function tick() {
-  updateChristmasCountdown(new Date());
+function tick(force = false) {
+  if (document.hidden) return;
+  const now = new Date();
+  const minute = Math.floor(now.getTime() / 60000) + '|' + settings.timezone;
+  const changed = minute !== interfaceMinute;
+  if (force || changed || activeView === 'clock') updateChristmasCountdown(now);
+  if (force || changed) {
+    interfaceMinute = minute;
+    setInterfaceText('clockTime', fmtTime(now));
+    setInterfaceText(
+      'clockDate',
+      now.toLocaleDateString('en-US', {
+        timeZone: settings.timezone,
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+      }),
+    );
+    setInterfaceText(
+      'dayLabel',
+      now
+        .toLocaleDateString('en-US', {
+          timeZone: settings.timezone,
+          weekday: 'long',
+          month: 'short',
+          day: 'numeric',
+        })
+        .toUpperCase(),
+    );
+  }
+  if (activeView !== 'clock') return;
   const progress = $('officeProgress');
   const elapsed = Math.floor(Math.min(540, Math.max(0, localMinutes() - 480)));
   if (progress.value !== elapsed) {
@@ -516,22 +546,6 @@ function tick() {
     progress.parentElement.style.setProperty('--office-fill', (elapsed / progress.max) * 100 + '%');
     progress.parentElement.classList.toggle('is-filling', elapsed > 0 && elapsed < progress.max);
   }
-  $('clockTime').textContent = fmtTime(new Date());
-  $('clockDate').textContent = new Date().toLocaleDateString('en-US', {
-    timeZone: settings.timezone,
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  });
-  $('dayLabel').textContent = new Date()
-    .toLocaleDateString('en-US', {
-      timeZone: settings.timezone,
-      weekday: 'long',
-      month: 'short',
-      day: 'numeric',
-    })
-    .toUpperCase();
   renderClock();
 }
 function deviceLabel() {
@@ -1997,6 +2011,8 @@ window.addEventListener('offline', () => {
   toast('Connect to the internet to record attendance');
 });
 document.addEventListener('visibilitychange', () => {
+  document.body.classList.toggle('is-backgrounded', document.hidden);
+  if (!document.hidden) tick(true);
   if (!document.hidden && navigator.onLine) refresh().catch((e) => toast(e.message));
 });
 async function init() {

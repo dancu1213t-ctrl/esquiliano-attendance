@@ -1,0 +1,183 @@
+/* Navigation palette is scoped so document, status and seasonal colors stay intact. */
+@media (min-width: 761px) {
+  .app {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  .app > aside {
+    inset: 12px auto 12px 12px;
+    width: 216px;
+    padding: 24px 12px 16px;
+    border: 1px solid #e1e2da;
+    border-radius: 16px;
+    background: #f8f8f3;
+    color: #384032;
+    z-index: 30;
+  }
+  .app > aside .brand {
+    padding: 0 8px 22px;
+    border-bottom: 1px solid #dddfd2;
+    font-size: 17px;
+    letter-spacing: -0.4px;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  .app > aside .brand img {
+    display: none;
+  }
+  .app > aside .brand small {
+    color: #737f60;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 400;
+    margin-top: 6px;
+  }
+  .app > aside nav {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    gap: 24px;
+    margin: 20px 0 16px;
+    scrollbar-width: thin;
+  }
+  .workspace-nav-group {
+    display: grid;
+    gap: 6px;
+  }
+  .workspace-nav-label {
+    padding: 0;
+    margin: 0 0 6px;
+    color: #808975;
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .workspace-nav-account {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid #dddfd2;
+  }
+  .app > aside nav button {
+    width: 100%;
+    min-height: 46px;
+    gap: 11px;
+    padding: 11px 10px;
+    background: transparent;
+    border-radius: 8px;
+    color: #41483a;
+    font-size: 14px;
+    line-height: 1.4;
+    box-shadow: none;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease,
+      transform 100ms ease;
+  }
+  .app > aside nav button svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: #6b7858;
+  }
+  .app > aside nav button:hover {
+    background: #ecefe3;
+  }
+  .app > aside nav button.active {
+    background: #65714f;
+    color: #fff;
+    box-shadow: none;
+  }
+  .app > aside nav button.active svg {
+    color: #fff;
+  }
+  .app > aside nav button:active {
+    transform: translateY(1px);
+  }
+  .app > aside nav button:focus-visible {
+    outline: 2px solid #65714f;
+    outline-offset: -2px;
+  }
+  .app > aside nav button.active:focus-visible {
+    outline-color: #fff;
+    outline-offset: -4px;
+  }
+  .app > aside .aside-foot {
+    gap: 8px;
+    padding: 12px 8px 0;
+    border-top: 1px solid #dddfd2;
+  }
+  .app > aside .connection {
+    color: #737d67;
+    font-size: 11px;
+  }
+  .app > aside .aside-foot .text-button {
+    color: #59654d;
+    padding: 0;
+    min-height: 32px;
+    font-weight: 500;
+    font-size: 12px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .app {
+    grid-template-columns: 216px minmax(0, 1fr);
+  }
+  .app > aside {
+    width: 192px;
+  }
+  .app > aside .brand {
+    font-size: 16px;
+  }
+  .app > aside nav button {
+    font-size: 13px;
+    gap: 9px;
+  }
+}
+.bottom-nav {
+  background: #fbfcf8f5;
+}
+.bottom-nav button.active,
+body.loop-screen #bottomNav button.active {
+  color: #596647;
+  background: #edf0e5;
+}
+.clock-snow {
+  contain: strict;
+}
+body.is-backgrounded .clock-snow i {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: no-preference) {
+  main > .view:not(.hidden),
+  #clockView:not(.hidden) {
+    animation: workspace-enter 170ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @keyframes workspace-enter {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app > aside nav button,
+  .bottom-nav button {
+    transition: none;
+  }
+  main > .view,
+  #clockView {
+    animation: none;
+  }
+}
+@media print {
+  .app > aside {
+    display: none;
+  }
+}
