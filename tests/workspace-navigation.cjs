@@ -25,7 +25,7 @@ const render = (active) => {
 render('clock');
 assert.deepEqual(
   [...desktop.querySelectorAll('button')].map((b) => b.dataset.view),
-  ['work', 'portfolio', 'clock', 'history', 'loop', 'admin', 'profile'],
+  ['clock', 'work', 'portfolio', 'history', 'loop', 'admin', 'profile'],
 );
 assert.deepEqual(
   [...mobile.querySelectorAll('button')].map((b) => b.dataset.view),

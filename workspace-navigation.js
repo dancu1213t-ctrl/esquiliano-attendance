@@ -25,8 +25,8 @@ window.WorkspaceNavigation = (() => {
       );
       if (desktop) {
         for (const [label, keys] of [
-          ['General', ['work', 'portfolio']],
-          ['Workforce', ['clock', 'history', 'loop']],
+          ['General', ['clock', 'work', 'portfolio']],
+          ['Workforce', ['history', 'loop']],
           ['', ['admin', 'profile']],
         ]) {
           const group = document.createElement('div');
