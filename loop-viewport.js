@@ -9,7 +9,7 @@ window.LoopViewport = (() => {
   function sync() {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
-      const mobile = matchMedia('(max-width:700px)').matches,
+      const mobile = matchMedia('(max-width:900px)').matches,
         open = mobile && activeView === 'loop' && view.classList.contains('thread-open'),
         vp = window.visualViewport;
       body.classList.toggle('loop-conversation', open);

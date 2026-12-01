@@ -212,6 +212,7 @@ function show(view) {
     );
   }
   nav();
+  if (view === 'profile') window.ProfileContacts?.sync();
   if (view === 'portfolio') window.Portfolio?.show();
   if (view === 'subscriptions') window.Subscriptions?.show();
   if (view === 'work') window.Workspace?.show();
@@ -224,6 +225,7 @@ function show(view) {
   tick(true);
 }
 function renderIdentity() {
+  window.ProfileContacts?.sync();
   window.PortfolioContracts?.sync();
   window.Portfolio?.sync();
   window.LoopCalls?.sync();
@@ -1281,6 +1283,7 @@ function editPerson(p = null, fromRoute = false) {
   $('personId').value = p?.employee_id || '';
   $('personId').disabled = !!p;
   $('personName').value = p?.name || '';
+  window.ProfileContacts?.fillPerson(p?.id);
   $('personRole').value = p?.role || 'employee';
   $('personJobRole').value = p ? p.job_role || '' : 'Agent';
   $('personJobRole').required = !p;
@@ -1320,6 +1323,7 @@ $('personForm').addEventListener('submit', async (e) => {
   busy = true;
   e.submitter.disabled = true;
   try {
+    window.ProfileContacts?.validatePerson();
     const id = $('personUid').value;
     let savedId = id;
     if (!id) {
@@ -1353,6 +1357,7 @@ $('personForm').addEventListener('submit', async (e) => {
         await adminCall({ action: 'reset-code', id, code: $('personCode').value });
     }
     if (!preview) {
+      await window.ProfileContacts?.savePerson(savedId);
       check(
         await adminClient.rpc('att_set_work_mode', {
           person: savedId,

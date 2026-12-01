@@ -395,6 +395,14 @@ window.Loop = (() => {
           ]);
       if (!valid(c)) return;
       team = check(directory);
+      try {
+        const contacts = await window.ProfileContacts?.load(c.client);
+        if (!valid(c)) return;
+        team = team.map((person) => ({ ...person, ...contacts?.get(person.id) }));
+      } catch {
+        /* Conversations remain available if contact details cannot refresh. */
+      }
+      if (!valid(c)) return;
       if (/Connection interrupted|session ended|Failed to fetch/i.test(el('loopError').textContent))
         el('loopError').textContent = '';
       const summaries = check(recent);
@@ -465,7 +473,7 @@ window.Loop = (() => {
       activeView === 'loop' &&
       !document.hidden &&
       document.hasFocus() &&
-      (matchMedia('(min-width:701px)').matches || el('loopView').classList.contains('thread-open'))
+      (matchMedia('(min-width:901px)').matches || el('loopView').classList.contains('thread-open'))
     );
   }
   function recordActivity(rows, receiptRows) {
@@ -706,6 +714,7 @@ window.Loop = (() => {
       details.append(make('p', person.job_role));
     if (person.employee_id) details.append(make('small', 'Staff ID · ' + person.employee_id));
     details.append(presenceLabel(person), window.Music.label(person.id));
+    window.ProfileContacts?.appendDetails(details, person);
     el('loopText').blur();
     el('loopProfileDialog').showModal();
   }

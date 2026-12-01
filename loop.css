@@ -329,7 +329,7 @@
     padding: 16px;
   }
 }
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .loop-shell {
     display: block;
     height: calc(100dvh - 205px);
@@ -409,7 +409,7 @@
 }
 
 /* Mobile conversations occupy the visible viewport, including when the keyboard opens. */
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   body.loop-conversation {
     overflow: hidden;
     overscroll-behavior: none;
@@ -627,7 +627,7 @@
   border: 1px solid #dfe7e1;
   background: #eaf0ea;
 }
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .loop-compose {
     gap: 5px;
   }
@@ -1568,7 +1568,7 @@ body.loop-screen
     padding-inline: 22px;
   }
 }
-@media (min-width: 701px) and (max-width: 1050px) {
+@media (min-width: 901px) and (max-width: 1050px) {
   body.loop-screen .loop-shell {
     grid-template-columns: 310px minmax(0, 1fr);
   }
@@ -1582,7 +1582,7 @@ body.loop-screen
     gap: 10px;
   }
 }
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   body.loop-screen main {
     padding-inline: 16px;
     padding-top: calc(20px + env(safe-area-inset-top));
@@ -1809,5 +1809,89 @@ body.loop-screen
   }
   .loop-new-dialog {
     animation: none;
+  }
+}
+
+/* Loop uses the available workspace instead of the document-page width cap. */
+body.loop-screen main {
+  max-width: none;
+  margin: 0;
+  min-width: 0;
+}
+body.loop-screen #loopView {
+  min-width: 0;
+}
+.loop-profile-contacts {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  width: 100%;
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.loop-profile-contacts dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.loop-profile-contacts dd {
+  margin: 0 0 12px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.loop-profile-contacts a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.profile-contact-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}
+.profile-contact-form label {
+  min-width: 0;
+}
+.profile-contact-form input {
+  width: 100%;
+  min-width: 0;
+}
+.profile-contact-form p {
+  margin: 0;
+}
+@media (min-width: 901px) {
+  body.loop-screen main {
+    padding: clamp(20px, 2vw, 36px) clamp(20px, 2.2vw, 44px) 24px;
+  }
+  body.loop-screen .loop-shell {
+    grid-template-columns: clamp(310px, 27vw, 460px) minmax(0, 1fr);
+  }
+  .loop-thread-header {
+    padding: 18px 24px;
+  }
+  .loop-log {
+    padding: clamp(18px, 2vw, 32px);
+  }
+  .loop-bubble {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .loop-compose {
+    padding: 16px 22px;
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  body.loop-screen main {
+    padding-bottom: 20px;
+  }
+}
+@media (max-width: 900px) {
+  .loop-profile-details {
+    min-width: 0;
+  }
+  #loopProfileDialog {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
   }
 }

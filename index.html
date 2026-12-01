@@ -6,9 +6,9 @@
       href="assets/fonts/source-sans-3-semibold.woff2"
       as="font"
       type="font/woff2"
-      crossorigin /><meta name="app-version" content="7c6a46479874b7ee" /><link
+      crossorigin /><meta name="app-version" content="fc5bfbadc4e3ba47" /><link
       rel="stylesheet"
-      href="app-updates.css?v=7c6a46479874b7ee" /><meta
+      href="app-updates.css?v=fc5bfbadc4e3ba47" /><meta
       name="viewport"
       content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" /><meta
       name="theme-color"
@@ -19,28 +19,28 @@
       href="assets/favicon.png?v=10"
       type="image/png" /><link rel="apple-touch-icon" href="assets/icon-192.png?v=10" /><link
       rel="stylesheet"
-      href="app.css?v=7c6a46479874b7ee" /><link
+      href="app.css?v=fc5bfbadc4e3ba47" /><link
       rel="stylesheet"
-      href="workspace.css?v=7c6a46479874b7ee" /><link
+      href="workspace.css?v=fc5bfbadc4e3ba47" /><link
       rel="stylesheet"
-      href="loop.css?v=7c6a46479874b7ee" /><link
+      href="loop.css?v=fc5bfbadc4e3ba47" /><link
       rel="stylesheet"
-      href="staff.css?v=7c6a46479874b7ee" /><link
+      href="staff.css?v=fc5bfbadc4e3ba47" /><link
       rel="stylesheet"
-      href="bobby.css?v=7c6a46479874b7ee" /><link
+      href="bobby.css?v=fc5bfbadc4e3ba47" /><link
       rel="stylesheet"
-      href="departments.css?v=7c6a46479874b7ee" /><title>Esquiliano · Attendance</title
-    ><link rel="stylesheet" href="loop-calls.css?v=7c6a46479874b7ee" /><link
+      href="departments.css?v=fc5bfbadc4e3ba47" /><title>Esquiliano · Attendance</title
+    ><link rel="stylesheet" href="loop-calls.css?v=fc5bfbadc4e3ba47" /><link
       rel="stylesheet"
-      href="portfolio.css?v=7c6a46479874b7ee" /><link
+      href="portfolio.css?v=fc5bfbadc4e3ba47" /><link
       rel="stylesheet"
-      href="brand-theme.css?v=7c6a46479874b7ee" /><link
+      href="brand-theme.css?v=fc5bfbadc4e3ba47" /><link
       rel="stylesheet"
-      href="portfolio-contracts.css?v=7c6a46479874b7ee" /><link
+      href="portfolio-contracts.css?v=fc5bfbadc4e3ba47" /><link
       rel="stylesheet"
-      href="portfolio-gov-docs.css?v=7c6a46479874b7ee" /><link
+      href="portfolio-gov-docs.css?v=fc5bfbadc4e3ba47" /><link
       rel="stylesheet"
-      href="workspace-shell.css?v=7c6a46479874b7ee"
+      href="workspace-shell.css?v=fc5bfbadc4e3ba47"
   /></head>
   <body class="clock-screen"
     ><div class="clock-snow" aria-hidden="true"
@@ -578,6 +578,28 @@
                   >Sign in</button
                 ></div
               ></article
+            ><article id="profileContacts" class="panel hidden">
+              <h2>Contact details</h2
+              ><p class="muted">Shown to your colleagues in your Loop profile.</p>
+              <form id="profileContactsForm" class="profile-contact-form">
+                <label
+                  >Company email<input
+                    id="profileCompanyEmail"
+                    type="email"
+                    maxlength="254"
+                    autocomplete="email"
+                    placeholder="name@esquilianoconsulting.com"
+                /></label>
+                <label
+                  >Personal phone<input
+                    id="profilePersonalPhone"
+                    type="tel"
+                    maxlength="30"
+                    autocomplete="tel"
+                    placeholder="+501 600 0000"
+                /></label>
+                <div><button type="submit" class="primary">Save contact details</button></div>
+                <p id="profileContactStatus" role="status" class="muted"></p></form></article
             ><article id="musicSettings" class="panel music-settings"
               ><h2>YouTube listening</h2><p>Share your YouTube title in Loop while clocked in.</p
               ><div class="button-row"
@@ -1021,6 +1043,18 @@
               maxlength="30" /></label
           ><label>Full name<input id="personName" required maxlength="100" /></label
           ><label
+            >Company email<input
+              id="personCompanyEmail"
+              type="email"
+              maxlength="254"
+              placeholder="name@esquilianoconsulting.com" /></label
+          ><label
+            >Personal phone<input
+              id="personPersonalPhone"
+              type="tel"
+              maxlength="30"
+              placeholder="+501 600 0000" /></label
+          ><label
             >Access<select id="personRole"
               ><option value="employee">Employee</option
               ><option value="admin">Administrator</option></select
@@ -1294,40 +1328,41 @@
     ><script src="vendor/supabase.js"></script
     ><script src="vendor/jsqr.js"></script
     ><script src="vendor/qrcode.js"></script
-    ><script src="attendance-state.js?v=7c6a46479874b7ee"></script
-    ><script src="work-hours.js?v=7c6a46479874b7ee"></script
-    ><script src="staff-week.js?v=7c6a46479874b7ee"></script
+    ><script src="attendance-state.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="work-hours.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="staff-week.js?v=fc5bfbadc4e3ba47"></script
     ><script src="vendor/exceljs.min.js"></script
-    ><script src="timesheet-export.js?v=7c6a46479874b7ee"></script
-    ><script src="session-transport.js?v=7c6a46479874b7ee"></script
-    ><script src="workspace-navigation.js?v=7c6a46479874b7ee"></script
-    ><script src="app.js?v=7c6a46479874b7ee"></script
-    ><script src="app-updates.js?v=7c6a46479874b7ee"></script
+    ><script src="timesheet-export.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="session-transport.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="workspace-navigation.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="app.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="profile-contacts.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="app-updates.js?v=fc5bfbadc4e3ba47"></script
     ><script src="vendor/pdf-lib.min.js"></script
-    ><script src="portfolio-contract-document-pdf.js?v=7c6a46479874b7ee"></script
-    ><script src="portfolio-contract-pdf.js?v=7c6a46479874b7ee"></script
-    ><script src="portfolio-template-editor.js?v=7c6a46479874b7ee"></script
-    ><script src="portfolio-gov-docs.js?v=7c6a46479874b7ee"></script
-    ><script src="portfolio-signature-pad.js?v=7c6a46479874b7ee"></script
-    ><script src="portfolio-contracts.js?v=7c6a46479874b7ee"></script
-    ><script src="portfolio.js?v=7c6a46479874b7ee"></script
-    ><script src="schedule.js?v=7c6a46479874b7ee"></script
-    ><script src="subscriptions.js?v=7c6a46479874b7ee"></script
-    ><script src="staff.js?v=7c6a46479874b7ee"></script
-    ><script src="workspace.js?v=7c6a46479874b7ee"></script
-    ><script src="music.js?v=7c6a46479874b7ee"></script
-    ><script src="loop-viewport.js?v=7c6a46479874b7ee"></script
-    ><script src="loop-sounds.js?v=7c6a46479874b7ee"></script
+    ><script src="portfolio-contract-document-pdf.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="portfolio-contract-pdf.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="portfolio-template-editor.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="portfolio-gov-docs.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="portfolio-signature-pad.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="portfolio-contracts.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="portfolio.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="schedule.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="subscriptions.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="staff.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="workspace.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="music.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="loop-viewport.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="loop-sounds.js?v=fc5bfbadc4e3ba47"></script
     ><script
       src="https://cdn.jsdelivr.net/npm/livekit-client@2.24.1/dist/livekit-client.umd.min.js"
       integrity="sha384-bEBX66JcfDtveS4XnY3CM0ELufJ30A+CMwvispkDJIVEfQ0PNbMKMFX6aRlS93we"
       crossorigin="anonymous"
     ></script
-    ><script src="loop-call-output.js?v=7c6a46479874b7ee"></script
-    ><script src="loop-calls.js?v=7c6a46479874b7ee"></script
-    ><script src="loop.js?v=7c6a46479874b7ee"></script
-    ><script src="departments.js?v=7c6a46479874b7ee"></script
-    ><script src="bobby-facts.js?v=7c6a46479874b7ee"></script
-    ><script src="bobby-commands.js?v=7c6a46479874b7ee"></script
-    ><script src="bobby.js?v=7c6a46479874b7ee"></script></body
+    ><script src="loop-call-output.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="loop-calls.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="loop.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="departments.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="bobby-facts.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="bobby-commands.js?v=fc5bfbadc4e3ba47"></script
+    ><script src="bobby.js?v=fc5bfbadc4e3ba47"></script></body
 ></html>
