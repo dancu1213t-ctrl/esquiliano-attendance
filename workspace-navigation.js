@@ -1,6 +1,30 @@
 window.WorkspaceNavigation = (() => {
   'use strict';
   const layouts = new WeakMap();
+  let unreadCount = 0;
+
+  function paintUnread(root) {
+    for (const button of root.querySelectorAll('button[data-view="loop"]')) {
+      let badge = button.querySelector('.workspace-unread');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'workspace-unread';
+        badge.setAttribute('aria-hidden', 'true');
+        button.append(badge);
+      }
+      badge.textContent = unreadCount > 99 ? '99+' : String(unreadCount);
+      badge.hidden = unreadCount === 0;
+      button.setAttribute(
+        'aria-label',
+        unreadCount ? `Loop, ${unreadCount} unread messages` : 'Loop',
+      );
+    }
+  }
+
+  function setUnread(count) {
+    unreadCount = Math.max(0, Math.floor(Number(count) || 0));
+    paintUnread(document);
+  }
 
   function render(root, items, active, icons, desktop = false) {
     const signature = JSON.stringify(items);
@@ -52,7 +76,8 @@ window.WorkspaceNavigation = (() => {
       if (selected) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     }
+    paintUnread(root);
   }
 
-  return { render };
+  return { render, setUnread };
 })();

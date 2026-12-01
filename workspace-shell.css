@@ -200,3 +200,36 @@ body.is-backgrounded .clock-snow i {
     display: none;
   }
 }
+/* Keep unread messages visible from every workspace page. */
+button[data-view='loop'] {
+  position: relative;
+}
+.workspace-unread {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #a63d32;
+  color: #fff;
+  font:
+    600 11px/1 'Segoe UI',
+    Arial,
+    sans-serif;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.workspace-unread[hidden] {
+  display: none;
+}
+#bottomNav .workspace-unread {
+  position: absolute;
+  top: 3px;
+  left: calc(50% + 5px);
+  margin: 0;
+  border: 2px solid #fbfcf8;
+  min-width: 21px;
+  height: 21px;
+}

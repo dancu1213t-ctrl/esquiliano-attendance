@@ -311,6 +311,7 @@ window.Loop = (() => {
     heartBusy.clear();
     listReceipts = [];
     unreadByRoom.clear();
+    window.WorkspaceNavigation?.setUnread(0);
     files = [];
     request = null;
     drafts.clear();
@@ -524,6 +525,9 @@ window.Loop = (() => {
     }
   }
   function renderPeople() {
+    window.WorkspaceNavigation?.setUnread(
+      [...unreadByRoom.values()].reduce((total, count) => total + (Number(count) || 0), 0),
+    );
     renderQuickPeople();
     const root = el('loopPeople'),
       query = el('loopSearch').value.trim().toLowerCase();
