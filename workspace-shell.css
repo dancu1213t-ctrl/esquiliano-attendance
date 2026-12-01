@@ -1,3 +1,21 @@
+@font-face {
+  font-family: 'ECB Headings';
+  src: url('assets/fonts/source-sans-3-semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --muted: #566258;
+}
+#pageTitle {
+  font-family: 'ECB Headings', 'Segoe UI', Arial, sans-serif;
+  font-weight: 600;
+  font-size: clamp(30px, 2.6vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.65px;
+  text-wrap: balance;
+}
 /* Navigation palette is scoped so document, status and seasonal colors stay intact. */
 @media (min-width: 761px) {
   .app {
@@ -16,7 +34,8 @@
   .app > aside .brand {
     padding: 0 8px 22px;
     border-bottom: 1px solid #dddfd2;
-    font-size: 17px;
+    font-family: 'ECB Headings', 'Segoe UI', Arial, sans-serif;
+    font-size: 25px;
     letter-spacing: -0.4px;
     line-height: 1.4;
     font-weight: 600;
@@ -25,11 +44,11 @@
     display: none;
   }
   .app > aside .brand small {
-    color: #737f60;
-    font-size: 10px;
-    letter-spacing: 3px;
-    font-weight: 400;
-    margin-top: 6px;
+    color: #4f5d45;
+    font-size: 11px;
+    letter-spacing: 2.1px;
+    font-weight: 600;
+    margin-top: 4px;
   }
   .app > aside nav {
     display: flex;
@@ -49,7 +68,7 @@
   .workspace-nav-label {
     padding: 0;
     margin: 0 0 6px;
-    color: #808975;
+    color: #65715c;
     font-size: 11px;
     font-weight: 400;
     text-transform: uppercase;
@@ -129,7 +148,7 @@
     width: 192px;
   }
   .app > aside .brand {
-    font-size: 16px;
+    font-size: 24px;
   }
   .app > aside nav button {
     font-size: 13px;
