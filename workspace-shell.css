@@ -234,12 +234,12 @@ button[data-view='loop'] {
   height: 21px;
 }
 
-/* A short entrance followed by a quiet hold for the rest of each 30-second cycle. */
+/* A short entrance followed by a quiet hold for the rest of each 10-second cycle. */
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
   .brand-letter,
   .brand-attendance {
     display: inline-block;
-    animation: brand-arrive 30s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+    animation: brand-arrive 10s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
   }
   .brand-letter:nth-child(2) {
     animation-delay: 180ms;
@@ -260,12 +260,12 @@ button[data-view='loop'] {
       opacity: 0;
       transform: translateY(7px);
     }
-    2.4%,
-    96% {
+    7.2%,
+    88% {
       opacity: 1;
       transform: translateY(0);
     }
-    98.5%,
+    95.5%,
     100% {
       opacity: 0;
       transform: translateY(-4px);
